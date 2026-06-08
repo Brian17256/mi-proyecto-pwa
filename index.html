@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DoIt - Tu Lista de Tareas PWA</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Una aplicación PWA minimalista, hermosa y rápida para organizar tus tareas pendientes. Guarda tus tareas localmente y accede sin conexión.">
+  <meta name="theme-color" content="#6366f1">
+  
+  <!-- PWA & Mobile Capabilities -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DoIt">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="icon-192.png">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-main">
+        <div class="brand">
+          <div class="logo-wrapper">
+            <svg class="logo-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 11L12 14L22 4" stroke="url(#logo-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 12V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3H16" stroke="url(#logo-grad)" stroke-width="3" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="logo-grad" x1="3" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#8b5cf6"/>
+                  <stop offset="1" stop-color="#4f46e5"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h1>Mis Super Tareas 🚀</h1>
+        </div>
+        <p id="current-date" class="current-date">Lunes, 8 de Junio</p>
+      </div>
+      
+      <!-- Progress Section -->
+      <div class="progress-container">
+        <div class="progress-text">
+          <span id="progress-percentage">0% completado</span>
+          <span id="progress-ratio">0 de 0 tareas</span>
+        </div>
+        <div class="progress-bar-wrapper">
+          <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- Add Task Form -->
+      <form id="task-form" class="task-form">
+        <div class="input-wrapper">
+          <input type="text" id="task-input" placeholder="¿Qué tienes planeado hacer hoy?" autocomplete="off" required>
+          <div class="input-focus-border"></div>
+        </div>
+        <button type="submit" id="add-btn" class="add-btn" aria-label="Agregar tarea">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+      </form>
+
+      <!-- Filters -->
+      <section class="filters-section" aria-label="Filtros de tareas">
+        <div class="filters-container">
+          <button type="button" class="filter-btn active" data-filter="all" id="filter-all">Todas</button>
+          <button type="button" class="filter-btn" data-filter="pending" id="filter-pending">Pendientes</button>
+          <button type="button" class="filter-btn" data-filter="completed" id="filter-completed">Completadas</button>
+        </div>
+      </section>
+
+      <!-- Tasks List -->
+      <section class="tasks-section" aria-label="Lista de tareas">
+        <ul id="task-list" class="task-list">
+          <!-- Dynamic Task Items will be inserted here -->
+        </ul>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon-wrapper">
+            <svg class="empty-illustration" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="9" y1="15" x2="15" y2="15"></line>
+              <line x1="9" y1="11" x2="15" y2="11"></line>
+              <line x1="9" y1="19" x2="13" y2="19"></line>
+            </svg>
+          </div>
+          <p class="empty-title">¡Estás al día!</p>
+          <p class="empty-subtitle">No tienes tareas en esta sección. Añade una arriba para empezar.</p>
+        </div>
+      </section>
+
+      <!-- Actions Footer -->
+      <div id="list-actions" class="list-actions">
+        <span id="items-left">0 tareas pendientes</span>
+        <button type="button" id="clear-completed-btn" class="clear-completed-btn">Limpiar completadas</button>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>DoIt PWA &bull; Diseñado con elegancia</p>
+    </footer>
+
+    <!-- PWA Install Banner -->
+    <div id="install-banner" class="install-banner hidden">
+      <div class="install-content">
+        <div class="install-icon">
+          <img src="icon-192.png" alt="DoIt Logo">
+        </div>
+        <div class="install-text">
+          <h3>Instala DoIt</h3>
+          <p>Añade la app a tu pantalla de inicio para una mejor experiencia offline.</p>
+        </div>
+      </div>
+      <div class="install-actions">
+        <button type="button" id="install-btn" class="btn-primary">Instalar</button>
+        <button type="button" id="dismiss-install" class="btn-secondary">Ahora no</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
